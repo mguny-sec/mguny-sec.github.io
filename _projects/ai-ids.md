@@ -1,13 +1,13 @@
 ---
-title: 딥러닝 기반 네트워크 침입 탐지(IDS) 연구
+title: SDR기반 장비를 이용한 스푸핑 공격 및 방어
 kind: research            # research(연구) / project(프로젝트)
 status: 진행중             # 진행중 / 완료
-start: 2026.09
+start: 2026.11.30
 end:                      # 비우면 "현재"
-role: 데이터 전처리 · 모델 설계
-team: 학부연구생 2명 + 지도교수
-summary: 오토인코더 기반 비지도 학습으로 알려지지 않은 네트워크 공격을 탐지하는 경량 IDS를 연구합니다.
-stack: [Python, PyTorch, Scapy, CICIDS2017, Zeek]
+role: 연구 진행 · 연구 계획
+team: 학부연구생 4명 + 지도교수
+summary: 무선 신호 송·수신 장비인 HackRF one 을 이용하여 정상적인 GPS 신호를 변조 후 송신하여 비정상적인 GPS 신호를 수신하게 하고 이를 방어하는 연구입니다.
+stack: [Python, , Linux, GNSS, GPS Engineering, RF Engineering, RF Security]
 links:
   - { label: GitHub, url: "https://github.com/username/ai-ids" }
 ---
