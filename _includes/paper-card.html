@@ -1,0 +1,19 @@
+{%- comment -%} 논문 리뷰 카드. include.paper 필요 {%- endcomment -%}
+{%- assign pp = include.paper -%}
+<article class="paper-card reveal" data-filter-item data-tags="{% for t in pp.tags %}{{ t | slugify }} {% endfor %}{{ pp.field | slugify }}" data-text="{{ pp.title | downcase | escape }} {{ pp.paper_title | downcase | escape }} {{ pp.authors | downcase | escape }} {{ pp.venue | downcase }}">
+  <a href="{{ pp.url | relative_url }}">
+    <div class="paper-card-top">
+      <span class="paper-venue mono">{{ pp.venue }}{% if pp.year %} '{{ pp.year | slice: 2, 2 }}{% endif %}</span>
+      {%- if pp.rating -%}
+      <span class="rating" aria-label="평점 {{ pp.rating }}/5">{% for i in (1..5) %}<span class="{% if i <= pp.rating %}on{% endif %}">★</span>{% endfor %}</span>
+      {%- endif -%}
+    </div>
+    <h3 class="paper-card-title">{{ pp.paper_title | default: pp.title }}</h3>
+    {%- if pp.authors -%}<p class="paper-authors">{{ pp.authors }}</p>{%- endif -%}
+    <p class="paper-card-summary">{{ pp.summary }}</p>
+    <div class="paper-card-foot">
+      {%- if pp.field -%}<span class="badge badge-cyan">{{ pp.field }}</span>{%- endif -%}
+      <time class="mono">{{ pp.date | date: "%Y.%m.%d" }} 리뷰</time>
+    </div>
+  </a>
+</article>

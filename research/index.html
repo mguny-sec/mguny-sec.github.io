@@ -1,0 +1,33 @@
+---
+title: Research
+summary: 연구와 프로젝트, 그리고 하루 단위로 쌓아온 기록들.
+---
+{%- assign items = site.projects | sort: "start" | reverse -%}
+{%- assign r_n = site.projects | where: "kind", "research" | size -%}
+{%- assign p_n = site.projects | where: "kind", "project" | size -%}
+{%- assign done_n = site.projects | where: "status", "완료" | size -%}
+{%- assign ing_n = items.size | minus: done_n -%}
+<section class="container page-hero">
+  <p class="eyebrow">// research &amp; projects</p>
+  <h1 class="page-title">연구 · 프로젝트<span class="accent">.</span></h1>
+  <p class="page-desc">{{ page.summary }} 각 항목을 열면 <strong>Day 01부터 일차별 기록</strong>을 순서대로 볼 수 있습니다.</p>
+  <ul class="page-stats mono">
+    <li><strong>{{ r_n }}</strong> research</li><li><strong>{{ p_n }}</strong> projects</li><li><strong>{{ site.logs.size }}</strong> daily logs</li>
+  </ul>
+</section>
+<section class="container" data-filter-group>
+  <div class="filter-bar">
+    <div class="chips" role="group" aria-label="분류">
+      <button class="chip is-active" data-filter="all">전체 <span>{{ items.size }}</span></button>
+      <button class="chip" data-filter="research">연구 <span>{{ r_n }}</span></button>
+      <button class="chip" data-filter="project">프로젝트 <span>{{ p_n }}</span></button>
+      <button class="chip" data-filter="ongoing">진행중 <span>{{ ing_n }}</span></button>
+      <button class="chip" data-filter="done">완료 <span>{{ done_n }}</span></button>
+    </div>
+    <label class="filter-search">{% include icon.html name="search" size=15 %}<input type="search" data-filter-search placeholder="제목·내용 필터" aria-label="목록 필터"></label>
+  </div>
+  <div class="card-grid">
+    {%- for pj in items -%}{% include project-card.html project=pj %}{%- endfor -%}
+  </div>
+  <p class="empty mono" data-filter-empty hidden>$ 조건에 맞는 항목이 없습니다.</p>
+</section>

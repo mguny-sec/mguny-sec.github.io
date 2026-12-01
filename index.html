@@ -1,0 +1,245 @@
+---
+layout: default
+title: Home
+body_class: home
+---
+{%- assign p = site.data.profile -%}
+{%- assign c = site.data.career -%}
+{%- assign research_n = site.projects | where: "kind", "research" | size -%}
+{%- assign project_n = site.projects | where: "kind", "project" | size -%}
+{%- assign cert_done = c.certifications | where: "status", "취득" -%}
+{%- assign toeic = c.languages | where: "name", "TOEIC" | first -%}
+{%- assign all_docs = site.study | concat: site.papers | concat: site.writeups | concat: site.logs | sort: "date" | reverse -%}
+{%- assign ongoing = site.projects | where_exp: "x", "x.status != '완료'" -%}
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero container">
+  <div class="hero-text">
+    <p class="hero-kicker mono"><span class="status-dot"></span>{{ p.role }}</p>
+    <h1 class="hero-title">
+      <span class="hero-hello">안녕하세요,</span>
+      <span class="glitch" data-text="{{ p.name }}">{{ p.name }}</span>입니다.
+    </h1>
+    <p class="hero-headline">{{ p.headline }}</p>
+    <p class="hero-bio">{{ p.bio }}</p>
+    <ul class="tag-list tag-list-lg hero-interests">
+      {%- for i in p.interests -%}<li class="tag">{{ i }}</li>{%- endfor -%}
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/research/' | relative_url }}">연구·프로젝트 보기 {% include icon.html name="arrow-right" size=16 %}</a>
+      {%- assign gh = p.links | where: "icon", "github" | first -%}
+      {%- if gh -%}<a class="btn btn-ghost" href="{{ gh.url }}" target="_blank" rel="noopener">{% include icon.html name="github" size=16 %} GitHub</a>{%- endif -%}
+    </div>
+    <p class="hero-meta mono">
+      <span>{% include icon.html name="pin" size=14 %}{{ p.location }}</span>
+      <span>{% include icon.html name="book" size=14 %}{{ p.affiliation }}</span>
+    </p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="terminal" id="hero-terminal" aria-label="자기소개 터미널">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title mono">{{ p.handle }}@sec-lab: ~</span>
+      </div>
+      <div class="terminal-body mono">
+        <noscript>
+          {%- for t in p.terminal -%}<p><span class="t-prompt">$</span> {{ t.cmd }}</p><p class="t-out">{{ t.out }}</p>{%- endfor -%}
+        </noscript>
+        <div id="terminal-lines"></div>
+      </div>
+      <script type="application/json" id="terminal-data">{{ p.terminal | jsonify }}</script>
+    </div>
+    <div class="hero-badge-float mono" aria-hidden="true">
+      <span>{% include icon.html name="shield" size=14 %}</span> SECURE://{{ p.handle | upcase }}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<section class="section container" aria-labelledby="stats-title">
+  <div class="section-head">
+    <p class="eyebrow">// 01 — overview</p>
+    <h2 class="section-title" id="stats-title">한눈에 보는 기록</h2>
+  </div>
+  <div class="stats-grid">
+    <a class="stat-card reveal" href="{{ '/research/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="flask" %}</span>
+      <span class="stat-num mono" data-count="{{ research_n }}">{{ research_n }}</span>
+      <span class="stat-label">연구</span>
+    </a>
+    <a class="stat-card reveal" href="{{ '/research/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="code" %}</span>
+      <span class="stat-num mono" data-count="{{ project_n }}">{{ project_n }}</span>
+      <span class="stat-label">프로젝트</span>
+    </a>
+    <a class="stat-card reveal" href="{{ '/research/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="terminal" %}</span>
+      <span class="stat-num mono" data-count="{{ site.logs.size }}">{{ site.logs.size }}</span>
+      <span class="stat-label">연구 일지 (일차)</span>
+    </a>
+    <a class="stat-card reveal" href="{{ '/study/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="book" %}</span>
+      <span class="stat-num mono" data-count="{{ site.study.size }}">{{ site.study.size }}</span>
+      <span class="stat-label">공부 기록</span>
+    </a>
+    <a class="stat-card reveal" href="{{ '/papers/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="file" %}</span>
+      <span class="stat-num mono" data-count="{{ site.papers.size }}">{{ site.papers.size }}</span>
+      <span class="stat-label">논문 리뷰</span>
+    </a>
+    <a class="stat-card reveal" href="{{ '/writeups/' | relative_url }}">
+      <span class="stat-icon">{% include icon.html name="flag" %}</span>
+      <span class="stat-num mono" data-count="{{ site.writeups.size }}">{{ site.writeups.size }}</span>
+      <span class="stat-label">CTF · Writeup</span>
+    </a>
+    <a class="stat-card reveal" href="#certs">
+      <span class="stat-icon">{% include icon.html name="shield" %}</span>
+      <span class="stat-num mono" data-count="{{ cert_done.size }}">{{ cert_done.size }}</span>
+      <span class="stat-label">자격증</span>
+    </a>
+    <a class="stat-card stat-card-accent reveal" href="#certs">
+      <span class="stat-icon">{% include icon.html name="globe" %}</span>
+      <span class="stat-num mono" data-count="{{ toeic.score | default: 0 }}">{{ toeic.score | default: "-" }}</span>
+      <span class="stat-label">TOEIC</span>
+    </a>
+  </div>
+
+  <!-- 기록 잔디 -->
+  <div class="heatmap-card reveal">
+    <div class="heatmap-head">
+      <div>
+        <h3 class="heatmap-title">기록 잔디</h3>
+        <p class="muted heatmap-sub">최근 1년간 공부·연구·논문·Writeup 기록 <strong class="accent mono" id="heatmap-total">0</strong>건</p>
+      </div>
+      <div class="heatmap-legend mono" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
+    </div>
+    <div class="heatmap-scroll"><div class="heatmap" id="heatmap" role="img" aria-label="최근 1년 기록 활동"></div></div>
+    <script type="application/json" id="activity-data">[{%- for d in all_docs -%}"{{ d.date | date: '%Y-%m-%d' }}"{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+  </div>
+</section>
+
+<!-- ═══════════════ CERTS & LANGUAGE ═══════════════ -->
+<section class="section container" id="certs" aria-labelledby="certs-title">
+  <div class="section-head">
+    <p class="eyebrow">// 02 — credentials</p>
+    <h2 class="section-title" id="certs-title">자격증 · 어학</h2>
+  </div>
+  <div class="creds-grid">
+    <div class="cert-list">
+      {%- for cert in c.certifications -%}
+      <div class="cert-card reveal{% if cert.status != '취득' %} is-pending{% endif %}">
+        <span class="cert-icon">{% include icon.html name="award" size=22 %}</span>
+        <div class="cert-body">
+          <h3 class="cert-name">{{ cert.name }}</h3>
+          <p class="cert-issuer">{{ cert.issuer }}</p>
+        </div>
+        <div class="cert-side">
+          <span class="status {% if cert.status == '취득' %}status-done{% else %}status-ongoing{% endif %}"><span class="status-dot"></span>{{ cert.status }}</span>
+          <span class="cert-date mono">{{ cert.date }}</span>
+        </div>
+      </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="lang-list">
+      {%- for lang in c.languages -%}
+      <div class="lang-card reveal">
+        <div class="lang-top">
+          <h3 class="lang-name mono">{{ lang.name }}</h3>
+          <span class="lang-date mono muted">{{ lang.date }}</span>
+        </div>
+        <p class="lang-score mono"><strong>{{ lang.score }}</strong>{% if lang.max %}<span> / {{ lang.max }}</span>{% endif %}</p>
+        {%- if lang.max -%}
+        {%- assign lpct = lang.score | times: 100 | divided_by: lang.max -%}
+        <div class="gauge"><span data-width="{{ lpct }}" style="width: {{ lpct }}%"></span></div>
+        {%- endif -%}
+      </div>
+      {%- endfor -%}
+      <div class="lang-card award-card reveal">
+        <div class="lang-top"><h3 class="lang-name mono">Awards</h3><span class="lang-date mono muted">{{ c.awards.size }}건</span></div>
+        <ul class="award-list">
+          {%- for a in c.awards -%}<li><span class="mono muted">{{ a.date }}</span>{{ a.title }}</li>{%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section class="section container" aria-labelledby="skills-title">
+  <div class="section-head">
+    <p class="eyebrow">// 03 — arsenal</p>
+    <h2 class="section-title" id="skills-title">기술 스택</h2>
+  </div>
+  <div class="skills-grid">
+    {%- for g in c.skills -%}
+    <div class="skill-group reveal">
+      <h3 class="skill-group-title mono"><span class="accent">[{{ forloop.index }}]</span> {{ g.group }}</h3>
+      <ul>
+        {%- for s in g.items -%}
+        <li class="skill">
+          <span class="skill-name">{{ s.name }}</span>
+          <span class="skill-level" aria-label="숙련도 {{ s.level }}/5">{% for i in (1..5) %}<i class="{% if i <= s.level %}on{% endif %}"></i>{% endfor %}</span>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<section class="section container" aria-labelledby="tl-title">
+  <div class="section-head">
+    <p class="eyebrow">// 04 — history</p>
+    <h2 class="section-title" id="tl-title">경력 · 활동</h2>
+  </div>
+  <ol class="timeline">
+    {%- for t in c.timeline -%}
+    <li class="timeline-item type-{{ t.type }} reveal">
+      <span class="timeline-node" aria-hidden="true"></span>
+      <span class="timeline-period mono">{{ t.period }}</span>
+      <div class="timeline-card">
+        <span class="badge">{% case t.type %}{% when 'edu' %}Education{% when 'work' %}Experience{% when 'award' %}Award{% else %}Activity{% endcase %}</span>
+        <h3>{{ t.title }}</h3>
+        <p class="timeline-org">{{ t.org }}</p>
+        {%- if t.desc -%}<p class="timeline-desc">{{ t.desc }}</p>{%- endif -%}
+      </div>
+    </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+<!-- ═══════════════ NOW / RECENT ═══════════════ -->
+<section class="section container" aria-labelledby="now-title">
+  <div class="section-head section-head-row">
+    <div>
+      <p class="eyebrow">// 05 — in progress</p>
+      <h2 class="section-title" id="now-title">진행 중인 연구 · 프로젝트</h2>
+    </div>
+    <a class="more-link mono" href="{{ '/research/' | relative_url }}">all research {% include icon.html name="arrow-right" size=14 %}</a>
+  </div>
+  <div class="card-grid">
+    {%- for pj in ongoing limit: 3 -%}{% include project-card.html project=pj %}{%- endfor -%}
+    {%- if ongoing.size == 0 -%}<p class="empty mono">진행 중인 항목이 없습니다.</p>{%- endif -%}
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="recent-title">
+  <div class="section-head">
+    <p class="eyebrow">// 06 — recent logs</p>
+    <h2 class="section-title" id="recent-title">최근 기록</h2>
+  </div>
+  <ul class="recent-list">
+    {%- for d in all_docs limit: 6 -%}
+    <li class="reveal">
+      <a href="{{ d.url | relative_url }}">
+        <span class="recent-type mono type-{{ d.collection }}">{% case d.collection %}{% when 'study' %}STUDY{% when 'papers' %}PAPER{% when 'writeups' %}WRITEUP{% when 'logs' %}LOG · D{{ d.day }}{% endcase %}</span>
+        <span class="recent-title">{{ d.title }}</span>
+        <time class="recent-date mono">{{ d.date | date: "%Y.%m.%d" }}</time>
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+</section>

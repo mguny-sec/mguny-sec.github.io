@@ -1,0 +1,27 @@
+{%- comment -%} 연구·프로젝트 카드. include.project 필요 {%- endcomment -%}
+{%- assign pj = include.project -%}
+{%- assign pj_logs = site.logs | where: "project", pj.slug | sort: "day" -%}
+{%- assign last_log = pj_logs | last -%}
+{%- capture status_key -%}{% if pj.status == "완료" %}done{% else %}ongoing{% endif %}{%- endcapture -%}
+<article class="project-card reveal" data-filter-item data-tags="{{ pj.kind }} {{ status_key }} {% for t in pj.stack %}{{ t | slugify }} {% endfor %}" data-text="{{ pj.title | downcase | escape }} {{ pj.summary | downcase | escape }}">
+  <a href="{{ pj.url | relative_url }}" class="project-card-link">
+    <div class="project-card-top">
+      <span class="badge {% if pj.kind == 'research' %}badge-cyan{% else %}badge-accent{% endif %}">
+        {% if pj.kind == "research" %}{% include icon.html name="flask" size=13 %} 연구{% else %}{% include icon.html name="code" size=13 %} 프로젝트{% endif %}
+      </span>
+      <span class="status status-{{ status_key }}"><span class="status-dot"></span>{{ pj.status | default: "진행중" }}</span>
+    </div>
+    <h3 class="project-card-title">{{ pj.title }}</h3>
+    <p class="project-card-summary">{{ pj.summary }}</p>
+    {%- if pj.stack -%}
+    <ul class="tag-list">{% for t in pj.stack limit: 5 %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+    {%- endif -%}
+    <div class="project-card-foot">
+      <span class="mono">{% include icon.html name="calendar" size=14 %} {{ pj.start }} ~ {{ pj.end | default: "현재" }}</span>
+      <span class="day-count"><strong>{{ pj_logs.size }}</strong> days logged</span>
+    </div>
+    {%- if last_log -%}
+    <div class="project-card-last mono">last ▸ Day {{ last_log.day }} · {{ last_log.title | truncate: 28 }}</div>
+    {%- endif -%}
+  </a>
+</article>

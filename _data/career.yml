@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────
+#  경력 요약 — 메인 화면 대시보드에 자동 반영됩니다.
+#  ※ 아래 내용은 모두 "예시"입니다. 본인 정보로 바꾸세요.
+#  (연구·프로젝트·공부기록·논문 개수는 글 개수로 자동 계산됩니다)
+# ─────────────────────────────────────────────────────────────
+
+# 자격증  (status: 취득 / 준비중)
+certifications:
+  - name: 정보보안기사
+    issuer: 한국방송통신전파진흥원
+    date: 2026.06
+    status: 취득
+  - name: 정보처리기사
+    issuer: 한국산업인력공단
+    date: 2025.09
+    status: 취득
+  - name: 리눅스마스터 2급
+    issuer: 한국정보통신진흥협회
+    date: 2025.03
+    status: 취득
+  - name: OSCP
+    issuer: OffSec
+    date: 2027 목표
+    status: 준비중
+
+# 어학 성적  (score/max 가 숫자면 게이지로 표시됩니다)
+languages:
+  - name: TOEIC
+    score: 900
+    max: 990
+    date: 2026.03
+  - name: OPIc
+    score: IH
+    date: 2025.11
+
+# 기술 스택  (level: 1~5)
+skills:
+  - group: Offensive
+    items:
+      - { name: Web Hacking, level: 4 }
+      - { name: Pwnable, level: 3 }
+      - { name: Reversing, level: 3 }
+  - group: Defensive
+    items:
+      - { name: Network Forensics, level: 3 }
+      - { name: IDS / Snort, level: 3 }
+      - { name: Malware Analysis, level: 2 }
+  - group: Language
+    items:
+      - { name: Python, level: 5 }
+      - { name: C / C++, level: 4 }
+      - { name: JavaScript, level: 3 }
+  - group: Tools
+    items:
+      - { name: Burp Suite, level: 4 }
+      - { name: IDA / Ghidra, level: 3 }
+      - { name: Wireshark, level: 4 }
+
+# 경력 타임라인  (type: edu / work / award / activity)
+timeline:
+  - period: 2026.03 – 현재
+    title: 정보보안 연구실 학부연구생
+    org: 우석대학교 정보보안연구실
+    desc: 딥러닝 기반 네트워크 침입 탐지 연구
+    type: work
+  - period: 2025.11
+    title: OO 해킹방어대회 본선 진출
+    org: OO기관
+    desc: 웹·포렌식 분야 문제 풀이
+    type: award
+  - period: 2025.03 – 2025.12
+    title: 보안 동아리 운영진
+    org: 우석대학교 보안 동아리
+    desc: 주간 웹 해킹 스터디 리딩, 신입 교육 커리큘럼 제작
+    type: activity
+  - period: 2023.03 – 현재
+    title: 정보보안학과 학사과정
+    org: 우석대학교
+    desc: GPA 4.0 / 4.5
+    type: edu
+
+# 수상 (메인 통계의 '수상' 개수로 집계)
+awards:
+  - { title: "OO 해킹방어대회 본선 진출", date: 2025.11 }
+  - { title: "교내 SW 경진대회 우수상", date: 2025.06 }

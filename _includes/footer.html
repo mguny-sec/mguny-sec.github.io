@@ -1,0 +1,53 @@
+{%- assign p = site.data.profile -%}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <p class="eyebrow">// contact</p>
+      <h2 class="footer-cta-title">함께 연구하거나 이야기 나누고 싶다면<span class="accent">.</span></h2>
+      <div class="footer-links">
+        {%- for l in p.links -%}
+          <a class="footer-link" href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>
+            {% include icon.html name=l.icon %}<span>{{ l.label }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-mark" aria-hidden="true">{% include icon.html name="shield" size=16 %}</span>
+          <span class="brand-text"><span class="brand-prompt">~/</span>{{ p.handle }}</span>
+        </a>
+        <p>{{ site.description }}</p>
+        {%- if p.pgp != "" and p.pgp -%}
+        <p class="pgp" title="PGP fingerprint">{% include icon.html name="key" size=14 %}<code>{{ p.pgp }}</code></p>
+        {%- endif -%}
+      </div>
+
+      <nav class="footer-col" aria-label="푸터 메뉴">
+        <p class="footer-col-title">Sitemap</p>
+        <ul>
+          {%- for item in site.data.navigation -%}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title }} <span>{{ item.label }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Status</p>
+        <ul class="footer-status">
+          <li><span class="status-dot"></span>System online</li>
+          <li>Last build <time>{{ site.time | date: "%Y-%m-%d %H:%M" }}</time> KST</li>
+          <li>Records <strong>{{ site.study.size | plus: site.papers.size | plus: site.writeups.size | plus: site.logs.size }}</strong> entries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ site.time | date: "%Y" }} {{ p.name_en | default: p.name }}. All rights reserved.</p>
+      <p class="footer-built">Built with Jekyll · Hosted on GitHub Pages</p>
+      <a class="to-top" href="#site-header" aria-label="맨 위로">{% include icon.html name="arrow-up" size=16 %}</a>
+    </div>
+  </div>
+</footer>

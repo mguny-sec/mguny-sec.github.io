@@ -1,0 +1,25 @@
+---
+title: Study
+summary: 공부하며 정리한 개념, 실습, 삽질의 기록.
+---
+{%- assign items = site.study | sort: "date" | reverse -%}
+{%- assign cats = site.study | map: "category" | compact | uniq | sort -%}
+<section class="container page-hero">
+  <p class="eyebrow">// study log</p>
+  <h1 class="page-title">공부 기록<span class="accent">.</span></h1>
+  <p class="page-desc">{{ page.summary }}</p>
+  <ul class="page-stats mono"><li><strong>{{ items.size }}</strong> notes</li><li><strong>{{ cats.size }}</strong> categories</li></ul>
+</section>
+<section class="container" data-filter-group>
+  <div class="filter-bar">
+    <div class="chips" role="group" aria-label="카테고리">
+      <button class="chip is-active" data-filter="all">전체 <span>{{ items.size }}</span></button>
+      {%- for c in cats -%}{%- assign cn = site.study | where: "category", c | size -%}
+      <button class="chip" data-filter="{{ c | slugify }}">{{ c }} <span>{{ cn }}</span></button>
+      {%- endfor -%}
+    </div>
+    <label class="filter-search">{% include icon.html name="search" size=15 %}<input type="search" data-filter-search placeholder="제목·태그 필터" aria-label="목록 필터"></label>
+  </div>
+  <ul class="post-list">{%- for post in items -%}{% include post-row.html post=post %}{%- endfor -%}</ul>
+  <p class="empty mono" data-filter-empty hidden>$ 조건에 맞는 글이 없습니다.</p>
+</section>

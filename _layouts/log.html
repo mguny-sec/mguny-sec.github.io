@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- assign project = site.projects | where: "slug", page.project | first -%}
+{%- assign logs = site.logs | where: "project", page.project | sort: "day" -%}
+{%- assign idx = 0 -%}
+{%- for l in logs -%}{%- if l.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+{%- assign pos = idx | plus: 1 -%}
+{%- assign pct = pos | times: 100 | divided_by: logs.size -%}
+
+<div class="container log-layout">
+  <article class="article">
+    <header class="article-header">
+      <nav class="breadcrumb mono" aria-label="경로">
+        <a href="{{ '/' | relative_url }}">~</a><span>/</span><a href="{{ '/research/' | relative_url }}">research</a><span>/</span>{% if project %}<a href="{{ project.url | relative_url }}">{{ page.project }}</a>{% else %}<span>{{ page.project }}</span>{% endif %}<span>/</span><span class="current">day-{{ page.day }}</span>
+      </nav>
+
+      {%- if project -%}
+      <a class="log-project mono" href="{{ project.url | relative_url }}">{% include icon.html name="layers" size=14 %}{{ project.title }}</a>
+      {%- endif -%}
+
+      <div class="log-day-head">
+        <span class="log-day-big mono">DAY<strong>{% if page.day < 10 %}0{% endif %}{{ page.day }}</strong></span>
+        <div>
+          <h1 class="article-title">{{ page.title }}</h1>
+          <div class="article-meta mono">
+            <span>{% include icon.html name="calendar" size=14 %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d (%a)" }}</time></span>
+            {%- if page.hours -%}<span>{% include icon.html name="clock" size=14 %}{{ page.hours }}시간</span>{%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="log-progress" aria-label="진행도 {{ pos }} / {{ logs.size }}">
+        <div class="log-progress-bar"><span style="width: {{ pct }}%"></span></div>
+        <span class="mono">{{ pos }} / {{ logs.size }}</span>
+      </div>
+      {%- if page.summary -%}<p class="article-summary">{{ page.summary }}</p>{%- endif -%}
+      {%- if page.tags.size > 0 -%}<ul class="tag-list">{% for t in page.tags %}<li class="tag">#{{ t }}</li>{% endfor %}</ul>{%- endif -%}
+    </header>
+
+    <div class="prose" id="prose">
+      {{ content }}
+    </div>
+
+    <nav class="pager" aria-label="이전/다음 일차">
+      {%- if idx > 0 -%}
+      {%- assign pv = logs[prev_i] -%}
+      <a class="pager-link prev" href="{{ pv.url | relative_url }}">
+        <span class="pager-dir mono">{% include icon.html name="arrow-left" size=14 %} Day {{ pv.day }}</span>
+        <span class="pager-title">{{ pv.title }}</span>
+      </a>
+      {%- else -%}<span></span>{%- endif -%}
+      {%- if next_i < logs.size -%}
+      {%- assign nx = logs[next_i] -%}
+      <a class="pager-link next" href="{{ nx.url | relative_url }}">
+        <span class="pager-dir mono">Day {{ nx.day }} {% include icon.html name="arrow-right" size=14 %}</span>
+        <span class="pager-title">{{ nx.title }}</span>
+      </a>
+      {%- endif -%}
+    </nav>
+  </article>
+
+  <aside class="article-aside" aria-label="일차 목록">
+    <div class="day-nav">
+      <p class="toc-title mono">// {{ page.project }}</p>
+      <ol>
+        {%- for l in logs -%}
+        <li class="{% if l.url == page.url %}is-current{% endif %}">
+          <a href="{{ l.url | relative_url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>
+            <span class="mono">D{% if l.day < 10 %}0{% endif %}{{ l.day }}</span>
+            <span>{{ l.title }}</span>
+          </a>
+        </li>
+        {%- endfor -%}
+      </ol>
+      {%- if project -%}<a class="back-link mono" href="{{ project.url | relative_url }}">{% include icon.html name="arrow-left" size=14 %} 프로젝트 개요</a>{%- endif -%}
+    </div>
+    <div class="toc" id="toc" hidden>
+      <p class="toc-title mono">// contents</p>
+      <ol id="toc-list"></ol>
+    </div>
+  </aside>
+</div>

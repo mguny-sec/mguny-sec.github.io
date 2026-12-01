@@ -1,0 +1,72 @@
+---
+layout: default
+---
+{%- assign slug = page.slug -%}
+{%- assign logs = site.logs | where: "project", slug | sort: "day" -%}
+{%- capture status_key -%}{% if page.status == "완료" %}done{% else %}ongoing{% endif %}{%- endcapture -%}
+
+<section class="container project-hero">
+  <nav class="breadcrumb mono" aria-label="경로">
+    <a href="{{ '/' | relative_url }}">~</a><span>/</span><a href="{{ '/research/' | relative_url }}">research</a><span>/</span><span class="current">{{ slug }}</span>
+  </nav>
+
+  <div class="article-badges">
+    <span class="badge {% if page.kind == 'research' %}badge-cyan{% else %}badge-accent{% endif %}">{% if page.kind == "research" %}연구{% else %}프로젝트{% endif %}</span>
+    <span class="status status-{{ status_key }}"><span class="status-dot"></span>{{ page.status | default: "진행중" }}</span>
+  </div>
+  <h1 class="article-title">{{ page.title }}</h1>
+  {%- if page.summary -%}<p class="article-summary">{{ page.summary }}</p>{%- endif -%}
+
+  <dl class="project-facts">
+    <div><dt>기간</dt><dd class="mono">{{ page.start }} ~ {{ page.end | default: "현재" }}</dd></div>
+    {%- if page.role -%}<div><dt>역할</dt><dd>{{ page.role }}</dd></div>{%- endif -%}
+    {%- if page.team -%}<div><dt>구성</dt><dd>{{ page.team }}</dd></div>{%- endif -%}
+    <div><dt>기록</dt><dd><strong class="accent mono">{{ logs.size }}</strong> 일차</dd></div>
+  </dl>
+
+  {%- if page.stack -%}
+  <ul class="tag-list tag-list-lg">{% for t in page.stack %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+  {%- endif -%}
+
+  {%- if page.links -%}
+  <div class="project-links">
+    {%- for l in page.links -%}
+    <a class="btn btn-ghost btn-sm" href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html name="external" size=14 %}{{ l.label }}</a>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+</section>
+
+<div class="container project-body">
+  <div class="project-overview">
+    <h2 class="section-title"><span class="eyebrow">// 01</span>Overview</h2>
+    <div class="prose" id="prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <section class="project-logs" aria-labelledby="logs-title">
+    <h2 class="section-title" id="logs-title"><span class="eyebrow">// 02</span>Daily Logs <small class="mono muted">{{ logs.size }} entries</small></h2>
+    {%- if logs.size > 0 -%}
+    <ol class="day-timeline">
+      {%- for log in logs -%}
+      <li class="day-item reveal">
+        <a href="{{ log.url | relative_url }}">
+          <span class="day-node" aria-hidden="true"></span>
+          <span class="day-badge mono">DAY<strong>{% if log.day < 10 %}0{% endif %}{{ log.day }}</strong></span>
+          <div class="day-body">
+            <div class="day-meta mono"><time datetime="{{ log.date | date_to_xmlschema }}">{{ log.date | date: "%Y.%m.%d (%a)" }}</time>{%- if log.hours -%}<span>· {{ log.hours }}h</span>{%- endif -%}</div>
+            <h3 class="day-title">{{ log.title }}</h3>
+            {%- if log.summary -%}<p class="day-summary">{{ log.summary }}</p>{%- endif -%}
+            {%- if log.tags.size > 0 -%}<ul class="tag-list">{% for t in log.tags %}<li class="tag">#{{ t }}</li>{% endfor %}</ul>{%- endif -%}
+          </div>
+          <span class="day-arrow" aria-hidden="true">{% include icon.html name="arrow-right" %}</span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ol>
+    {%- else -%}
+    <p class="empty mono">$ ls _logs/{{ slug }}/ → 아직 기록이 없습니다.</p>
+    {%- endif -%}
+  </section>
+</div>

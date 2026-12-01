@@ -1,0 +1,24 @@
+{%- comment -%} 공부 기록 / Writeup 목록 한 줄. include.post 필요 {%- endcomment -%}
+{%- assign post = include.post -%}
+{%- capture filter_tags -%}{{ post.category | slugify }} {% for t in post.tags %}{{ t | slugify }} {% endfor %}{{ post.platform | slugify }}{%- endcapture -%}
+<li class="post-row reveal" data-filter-item data-tags="{{ filter_tags | strip }}" data-text="{{ post.title | downcase | escape }} {{ post.summary | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
+  <a href="{{ post.url | relative_url }}">
+    <time class="post-row-date" datetime="{{ post.date | date_to_xmlschema }}">
+      <span class="d-md">{{ post.date | date: "%m.%d" }}</span>
+      <span class="d-y">{{ post.date | date: "%Y" }}</span>
+    </time>
+    <div class="post-row-body">
+      <div class="post-row-meta">
+        {%- if post.category -%}<span class="badge badge-accent">{{ post.category }}</span>{%- endif -%}
+        {%- if post.platform -%}<span class="badge">{{ post.platform }}</span>{%- endif -%}
+        {%- if post.difficulty -%}<span class="badge badge-diff diff-{{ post.difficulty | downcase }}">{{ post.difficulty }}</span>{%- endif -%}
+      </div>
+      <h3 class="post-row-title">{{ post.title }}</h3>
+      {%- if post.summary -%}<p class="post-row-summary">{{ post.summary }}</p>{%- endif -%}
+      {%- if post.tags.size > 0 -%}
+      <ul class="tag-list">{% for t in post.tags %}<li class="tag">#{{ t }}</li>{% endfor %}</ul>
+      {%- endif -%}
+    </div>
+    <span class="post-row-arrow" aria-hidden="true">{% include icon.html name="arrow-right" %}</span>
+  </a>
+</li>

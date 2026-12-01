@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+#  사이트 기본 설정  (수정 후에는 로컬 서버를 재시작해야 반영됩니다)
+# ─────────────────────────────────────────────────────────────
+title: "홍길동 · Security Portfolio"          # ← 수정
+description: "정보보안을 공부하고 연구하는 홍길동의 기록 공간"   # ← 수정
+url: "https://username.github.io"            # ← 본인 github.io 주소
+baseurl: ""                                  # username.github.io 저장소면 빈 값, 프로젝트 저장소면 "/저장소이름"
+lang: ko
+timezone: Asia/Seoul
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
+
+permalink: pretty
+
+# ── 콘텐츠 종류(컬렉션) ─────────────────────────────────────
+collections:
+  projects:            # 연구·프로젝트 개요
+    output: true
+    permalink: /research/:name/
+  logs:                # 연구·프로젝트 일차별 기록 (_logs/<프로젝트파일명>/day-01.md)
+    output: true
+    permalink: /research/:path/
+  study:               # 공부 기록
+    output: true
+    permalink: /study/:name/
+  papers:              # 논문 리뷰
+    output: true
+    permalink: /papers/:name/
+  writeups:            # CTF · 워게임 · 취약점 분석
+    output: true
+    permalink: /writeups/:name/
+
+# ── 컬렉션별 기본 레이아웃 ──────────────────────────────────
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: logs }
+    values: { layout: log }
+  - scope: { path: "", type: study }
+    values: { layout: post, section: study }
+  - scope: { path: "", type: papers }
+    values: { layout: post, section: papers }
+  - scope: { path: "", type: writeups }
+    values: { layout: post, section: writeups }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .jekyll-cache
+  - _templates

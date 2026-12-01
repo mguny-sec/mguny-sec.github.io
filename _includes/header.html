@@ -1,0 +1,45 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="홈으로">
+      <span class="brand-mark" aria-hidden="true">{% include icon.html name="shield" size=16 %}</span>
+      <span class="brand-text"><span class="brand-prompt">~/</span>{{ site.data.profile.handle }}<span class="brand-cursor" aria-hidden="true">_</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        {%- for item in site.data.navigation -%}
+          {%- assign active = false -%}
+          {%- if item.url == "/" -%}
+            {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign active = true -%}{%- endif -%}
+          {%- else -%}
+            {%- if page.url contains item.url -%}{%- assign active = true -%}{%- endif -%}
+          {%- endif -%}
+          <li>
+            <a class="nav-link{% if active %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>
+              <span class="nav-idx">0{{ forloop.index0 }}</span>
+              <span class="nav-title">{{ item.title }}</span>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="사이트 검색 열기">
+        {% include icon.html name="search" size=16 %}
+        <span class="search-trigger-text">검색</span>
+        <kbd class="kbd" data-kbd-mod>Ctrl</kbd><kbd class="kbd">K</kbd>
+      </button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="라이트/다크 테마 전환">
+        <span class="theme-icon-dark">{% include icon.html name="moon" %}</span>
+        <span class="theme-icon-light">{% include icon.html name="sun" %}</span>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-open">{% include icon.html name="menu" %}</span>
+        <span class="nav-toggle-close">{% include icon.html name="close" %}</span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
+</header>

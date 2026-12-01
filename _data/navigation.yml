@@ -1,0 +1,16 @@
+# 헤더 메뉴 — 순서를 바꾸거나 필요 없는 메뉴는 줄을 지우면 됩니다.
+- title: Home
+  label: 홈
+  url: /
+- title: Research
+  label: 연구·프로젝트
+  url: /research/
+- title: Study
+  label: 공부 기록
+  url: /study/
+- title: Papers
+  label: 논문 리뷰
+  url: /papers/
+- title: Writeups
+  label: CTF·워게임
+  url: /writeups/

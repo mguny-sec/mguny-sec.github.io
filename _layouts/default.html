@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}" data-theme="dark">
+<head>
+{% include head.html %}
+</head>
+<body class="page-{{ page.collection | default: page.body_class | default: 'page' }}" data-baseurl="{{ site.baseurl }}">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+
+  {% include header.html %}
+
+  <main id="main" class="site-main">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+  {% include search-modal.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

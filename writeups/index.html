@@ -1,0 +1,29 @@
+---
+title: Writeups
+summary: CTF, 워게임, 취약점(CVE) 분석 풀이 모음.
+---
+{%- assign items = site.writeups | sort: "date" | reverse -%}
+{%- assign cats = site.writeups | map: "category" | compact | uniq | sort -%}
+{%- assign plats = site.writeups | map: "platform" | compact | uniq | sort -%}
+<section class="container page-hero">
+  <p class="eyebrow">// capture the flag</p>
+  <h1 class="page-title">CTF · 워게임<span class="accent">.</span></h1>
+  <p class="page-desc">{{ page.summary }}</p>
+  <ul class="page-stats mono"><li><strong>{{ items.size }}</strong> writeups</li><li><strong>{{ plats.size }}</strong> platforms</li></ul>
+</section>
+<section class="container" data-filter-group>
+  <div class="filter-bar">
+    <div class="chips" role="group" aria-label="분야">
+      <button class="chip is-active" data-filter="all">전체 <span>{{ items.size }}</span></button>
+      {%- for c in cats -%}{%- assign cn = site.writeups | where: "category", c | size -%}
+      <button class="chip" data-filter="{{ c | slugify }}">{{ c }} <span>{{ cn }}</span></button>
+      {%- endfor -%}
+      {%- for c in plats -%}{%- assign cn = site.writeups | where: "platform", c | size -%}
+      <button class="chip chip-alt" data-filter="{{ c | slugify }}">{{ c }} <span>{{ cn }}</span></button>
+      {%- endfor -%}
+    </div>
+    <label class="filter-search">{% include icon.html name="search" size=15 %}<input type="search" data-filter-search placeholder="문제명·태그 필터" aria-label="목록 필터"></label>
+  </div>
+  <ul class="post-list">{%- for post in items -%}{% include post-row.html post=post %}{%- endfor -%}</ul>
+  <p class="empty mono" data-filter-empty hidden>$ 조건에 맞는 글이 없습니다.</p>
+</section>

@@ -1,0 +1,87 @@
+---
+layout: default
+---
+{%- assign sec = page.collection -%}
+{%- case sec -%}
+  {%- when "study" -%}{%- assign sec_title = "Study" -%}{%- assign sec_label = "공부 기록" -%}
+  {%- when "papers" -%}{%- assign sec_title = "Papers" -%}{%- assign sec_label = "논문 리뷰" -%}
+  {%- when "writeups" -%}{%- assign sec_title = "Writeups" -%}{%- assign sec_label = "CTF·워게임" -%}
+  {%- else -%}{%- assign sec_title = "Posts" -%}{%- assign sec_label = "기록" -%}
+{%- endcase -%}
+{%- assign chars = content | strip_html | strip_newlines | size -%}
+{%- assign minutes = chars | divided_by: 500 | plus: 1 -%}
+
+<div class="container article-layout">
+  <article class="article">
+    <header class="article-header">
+      <nav class="breadcrumb mono" aria-label="경로">
+        <a href="{{ '/' | relative_url }}">~</a><span>/</span><a href="{{ '/' | append: sec | append: '/' | relative_url }}">{{ sec }}</a><span>/</span><span class="current">{{ page.slug }}</span>
+      </nav>
+
+      <div class="article-badges">
+        <span class="badge badge-accent">{{ sec_label }}</span>
+        {%- if page.category -%}<span class="badge">{{ page.category }}</span>{%- endif -%}
+        {%- if page.platform -%}<span class="badge">{{ page.platform }}</span>{%- endif -%}
+        {%- if page.difficulty -%}<span class="badge badge-diff diff-{{ page.difficulty | downcase }}">{{ page.difficulty }}</span>{%- endif -%}
+        {%- if page.field -%}<span class="badge badge-cyan">{{ page.field }}</span>{%- endif -%}
+      </div>
+
+      <h1 class="article-title">{{ page.title }}</h1>
+      {%- if page.summary -%}<p class="article-summary">{{ page.summary }}</p>{%- endif -%}
+
+      <div class="article-meta mono">
+        <span>{% include icon.html name="calendar" size=14 %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></span>
+        {%- if page.updated -%}<span>updated {{ page.updated | date: "%Y.%m.%d" }}</span>{%- endif -%}
+        <span>{% include icon.html name="clock" size=14 %}{{ minutes }} min read</span>
+      </div>
+      {%- if page.tags.size > 0 -%}
+      <ul class="tag-list">{% for t in page.tags %}<li class="tag">#{{ t }}</li>{% endfor %}</ul>
+      {%- endif -%}
+    </header>
+
+    {%- if sec == "papers" -%}
+    <section class="paper-meta" aria-label="논문 정보">
+      <div class="paper-meta-head mono"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>paper.info</span></div>
+      <dl>
+        {%- if page.paper_title -%}<div><dt>Title</dt><dd class="paper-meta-title">{{ page.paper_title }}</dd></div>{%- endif -%}
+        {%- if page.authors -%}<div><dt>Authors</dt><dd>{{ page.authors }}</dd></div>{%- endif -%}
+        {%- if page.venue -%}<div><dt>Venue</dt><dd>{{ page.venue }}{% if page.year %} {{ page.year }}{% endif %}</dd></div>{%- endif -%}
+        {%- if page.rating -%}<div><dt>My Rating</dt><dd class="rating">{% for i in (1..5) %}<span class="{% if i <= page.rating %}on{% endif %}">★</span>{% endfor %}</dd></div>{%- endif -%}
+        {%- if page.paper_url or page.code_url -%}
+        <div><dt>Links</dt><dd class="paper-links">
+          {%- if page.paper_url -%}<a href="{{ page.paper_url }}" target="_blank" rel="noopener">{% include icon.html name="file" size=14 %}Paper</a>{%- endif -%}
+          {%- if page.code_url -%}<a href="{{ page.code_url }}" target="_blank" rel="noopener">{% include icon.html name="github" size=14 %}Code</a>{%- endif -%}
+        </dd></div>
+        {%- endif -%}
+      </dl>
+    </section>
+    {%- endif -%}
+
+    <div class="prose" id="prose">
+      {{ content }}
+    </div>
+
+    <nav class="pager" aria-label="이전/다음 글">
+      {%- if page.previous -%}
+      <a class="pager-link prev" href="{{ page.previous.url | relative_url }}">
+        <span class="pager-dir mono">{% include icon.html name="arrow-left" size=14 %} 이전 글</span>
+        <span class="pager-title">{{ page.previous.title }}</span>
+      </a>
+      {%- else -%}<span></span>{%- endif -%}
+      {%- if page.next -%}
+      <a class="pager-link next" href="{{ page.next.url | relative_url }}">
+        <span class="pager-dir mono">다음 글 {% include icon.html name="arrow-right" size=14 %}</span>
+        <span class="pager-title">{{ page.next.title }}</span>
+      </a>
+      {%- endif -%}
+    </nav>
+    <a class="back-link mono" href="{{ '/' | append: sec | append: '/' | relative_url }}">{% include icon.html name="arrow-left" size=14 %} {{ sec_title }} 목록으로</a>
+  </article>
+
+  <aside class="article-aside" aria-label="목차">
+    <div class="toc" id="toc" hidden>
+      <p class="toc-title mono">// contents</p>
+      <ol id="toc-list"></ol>
+    </div>
+  </aside>
+</div>
