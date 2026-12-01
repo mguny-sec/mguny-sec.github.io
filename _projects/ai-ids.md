@@ -2,7 +2,7 @@
 title: SDR기반 장비를 이용한 스푸핑 공격 및 방어
 kind: research            # research(연구) / project(프로젝트)
 status: 진행중             # 진행중 / 완료
-start: 2026.11.30
+start: "2026.11.30"
 end:                      # 비우면 "현재"
 role: 연구 진행 · 연구 계획
 team: 학부연구생 4명 + 지도교수
