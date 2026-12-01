@@ -16,7 +16,7 @@ bio: >-
 interests:                           # ← 관심 분야 (태그로 표시)
   - Web Hacking
   - System Exploitation
-  - Statelite Security
+  - Satellite Security
   - Forensics
   - AI for Security
   - Reversing
@@ -26,7 +26,7 @@ terminal:
   - cmd: whoami
     out: "Myeong Geun — security researcher @ Woosuk Univ."
   - cmd: cat interests.txt
-    out: "web · rev · statelite security · forensics · ai-security"
+    out: "web · rev · satellite security · forensics · ai-security"
   - cmd: ./status --now
     out: "[+] SDR장비를 이용한 GPS 스푸핑 공격 연구 진행 중..."
 
