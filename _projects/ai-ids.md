@@ -7,7 +7,7 @@ end:                      # 비우면 "현재"
 role: 연구 진행 · 연구 계획
 team: 학부연구생 4명 + 지도교수
 summary: 무선 신호 송·수신 장비인 HackRF one 을 이용하여 정상적인 GPS 신호를 변조 후 송신하여 비정상적인 GPS 신호를 수신하게 하고 이를 방어하는 연구입니다.
-stack: [Python, , Linux, GNSS, GPS Engineering, RF Engineering, RF Security]
+stack: [Python, Linux, GNSS, GPS Engineering, RF Engineering, RF Security]
 links:
   - { label: GitHub, url: "https://github.com/username/ai-ids" }
 ---
