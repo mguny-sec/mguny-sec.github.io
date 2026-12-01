@@ -9,77 +9,71 @@ certifications:
   - name: 정보보안기사
     issuer: 한국방송통신전파진흥원
     date: 2026.06
-    status: 취득
-  - name: 정보처리기사
-    issuer: 한국산업인력공단
-    date: 2025.09
+    status: 준비중
+  - name: 네트워크관리사 2급
+    issuer: 한국정보통신자격협회
+    date: 2025.12
     status: 취득
   - name: 리눅스마스터 2급
     issuer: 한국정보통신진흥협회
     date: 2025.03
-    status: 취득
-  - name: OSCP
-    issuer: OffSec
-    date: 2027 목표
     status: 준비중
 
 # 어학 성적  (score/max 가 숫자면 게이지로 표시됩니다)
 languages:
   - name: TOEIC
-    score: 900
+    score: 0
     max: 990
     date: 2026.03
   - name: OPIc
-    score: IH
+    score: 미취득
     date: 2025.11
 
 # 기술 스택  (level: 1~5)
 skills:
   - group: Offensive
     items:
-      - { name: Web Hacking, level: 4 }
-      - { name: Pwnable, level: 3 }
-      - { name: Reversing, level: 3 }
+      - { name: Web Hacking, level: 0 }
+      - { name: Pwnable, level: 0 }
+      - { name: Reversing, level: 0 }
   - group: Defensive
     items:
-      - { name: Network Forensics, level: 3 }
-      - { name: IDS / Snort, level: 3 }
-      - { name: Malware Analysis, level: 2 }
+      - { name: Network Forensics, level: 0 }
+      - { name: IDS / Snort, level: 0 }
+      - { name: Malware Analysis, level: 0 }
   - group: Language
     items:
-      - { name: Python, level: 5 }
-      - { name: C / C++, level: 4 }
-      - { name: JavaScript, level: 3 }
+      - { name: Python, level: 3 }
+      - { name: C / C++, level: 3 }
+      - { name: JavaScript, level: 0 }
   - group: Tools
     items:
-      - { name: Burp Suite, level: 4 }
-      - { name: IDA / Ghidra, level: 3 }
-      - { name: Wireshark, level: 4 }
+      - { name: IDA / Ghidra, level: 0 }
+      - { name: Wireshark, level: 0 }
 
 # 경력 타임라인  (type: edu / work / award / activity)
 timeline:
-  - period: 2026.03 – 현재
-    title: 정보보안 연구실 학부연구생
-    org: 우석대학교 정보보안연구실
-    desc: 딥러닝 기반 네트워크 침입 탐지 연구
-    type: work
-  - period: 2025.11
-    title: OO 해킹방어대회 본선 진출
-    org: OO기관
-    desc: 웹·포렌식 분야 문제 풀이
-    type: award
-  - period: 2025.03 – 2025.12
-    title: 보안 동아리 운영진
-    org: 우석대학교 보안 동아리
-    desc: 주간 웹 해킹 스터디 리딩, 신입 교육 커리큘럼 제작
+  - period: 2026.03 – 2026.12
+    title: 동아리 회장
+    org: 우석대학교 보안 동아리 COS(Cryptography Of Security)
+    desc: 동아리 관리, 스터디 진행
     type: activity
-  - period: 2023.03 – 현재
-    title: 정보보안학과 학사과정
+  - period: 2026.03 – 2026.12
+    title: 학생회장
+    org: 우석대학교 정보보안학과 학생회
+    desc: 학과 행사 진행 및 학과 대표 역할 수행
+    type: activity
+  - period: 2026.05 – 2026.12
+    title: 학과 홍보단
+    org: 우석대학교 정보보안학과
+    desc: 정보보안학과 인스타그램, 페이스북 운영 및 홍보
+    type: activity
+  - period: 2025.03 – 현재
+    title: 정보보안학과 재학
     org: 우석대학교
     desc: GPA 4.0 / 4.5
     type: edu
 
 # 수상 (메인 통계의 '수상' 개수로 집계)
 awards:
-  - { title: "OO 해킹방어대회 본선 진출", date: 2025.11 }
-  - { title: "교내 SW 경진대회 우수상", date: 2025.06 }
+  - { title: "교내 Python 창작대회 은상", date: 2025.11 }

@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────
 name: 정명근                         # ←
 name_en: Jeong Myeong Geun                # ←
-handle: MyeongGeun                    # ← 헤더 로고에 "~/gildong_" 형태로 표시
+handle: mguny                   # ← 헤더 로고에 "~/gildong_" 형태로 표시
 role: Information Security Researcher
 affiliation: 우석대학교 정보보안학과    # ←
 location: Seoul, KR
@@ -11,29 +11,28 @@ avatar: ""                           # 예: /assets/img/profile.jpg  (비우면 
 
 headline: "취약점을 찾고, 원리를 기록하고, 더 안전한 시스템을 만듭니다."
 bio: >-
-  웹·시스템 해킹과 네트워크 보안을 공부하며, 머신러닝 기반 침입 탐지를 연구하고 있습니다.
-  배운 것은 기록으로, 연구는 하루 단위의 로그로 남깁니다.
+  웹·시스템 해킹과 네트워크 보안을 공부하며, 인공위성 보안 전문가를 목표로 연구하는 정보보안학과 학부생입니다.
 
 interests:                           # ← 관심 분야 (태그로 표시)
   - Web Hacking
   - System Exploitation
-  - Network IDS
-  - Malware Analysis
+  - Statelite Security
+  - Forensics
   - AI for Security
+  - Reversing
 
 # 메인 화면 터미널 애니메이션 (cmd: 입력 명령, out: 출력)
 terminal:
   - cmd: whoami
-    out: "gildong — security researcher @ OO Univ."
+    out: "Myeong Geun — security researcher @ Woosuk Univ."
   - cmd: cat interests.txt
-    out: "web · pwn · network-ids · malware · ai-security"
+    out: "web · rev · statelite security · forensics · ai-security"
   - cmd: ./status --now
-    out: "[+] 딥러닝 기반 IDS 연구 진행 중..."
+    out: "[+] SDR장비를 이용한 GPS 스푸핑 공격 연구 진행 중..."
 
 links:                               # ← 사용하지 않는 항목은 지우세요
   - { label: GitHub,   url: "https://github.com/mguny-sec",          icon: github }
   - { label: Email,    url: "mailto:mguny0203@gmail.com",               icon: mail }
-  - { label: LinkedIn, url: "https://www.linkedin.com/in/username", icon: linkedin }
   - { label: Dreamhack, url: "https://dreamhack.io/users/0000",     icon: flag }
 
 # PGP 공개키 지문 (보안 분야 포트폴리오 감성 포인트 — 없으면 비워두기)
