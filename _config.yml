@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────
 title: "홍길동 · Security Portfolio"          # ← 수정
 description: "정보보안을 공부하고 연구하는 홍길동의 기록 공간"   # ← 수정
-url: "https://username.github.io"            # ← 본인 github.io 주소
+url: "https://mguny-sec.github.io"            # ← 본인 github.io 주소
 baseurl: ""                                  # username.github.io 저장소면 빈 값, 프로젝트 저장소면 "/저장소이름"
 lang: ko
 timezone: Asia/Seoul
